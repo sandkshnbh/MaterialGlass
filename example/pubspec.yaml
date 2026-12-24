@@ -1,0 +1,46 @@
+name: materialglass_example
+description: "Live demo and playground for the materialglass Flutter library."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  materialglass:
+    path: ../
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/photos/
+  fonts:
+    - family: GoogleSans
+      fonts:
+        - asset: assets/google_sans_flex.ttf
+          weight: 300
+        - asset: assets/google_sans_flex.ttf
+          weight: 400
+        - asset: assets/google_sans_flex.ttf
+          weight: 500
+        - asset: assets/google_sans_flex.ttf
+          weight: 600
+        - asset: assets/google_sans_flex.ttf
+          weight: 700
+    - family: PlexMono
+      fonts:
+        - asset: assets/plex_mono_thin.ttf
+          weight: 100
+        - asset: assets/plex_mono_extralight.ttf
+          weight: 200
+        - asset: assets/plex_mono_light.ttf
+          weight: 300
+        - asset: assets/plex_mono_regular.ttf
+          weight: 400
