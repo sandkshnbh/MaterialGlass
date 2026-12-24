@@ -126,7 +126,7 @@ class _PinboardSceneState extends State<PinboardScene> {
                       destinations: destinations,
                       selectedIndex: _selected,
                       onSelected: (int index) => setState(() => _selected = index),
-                      showFab: true,
+                      showFab: _selected == 0,
                       onFabClick: () => settings.setDark(!settings.dark),
                       colors: toolbarColors,
                       fabIcon: const Icon(Icons.add_rounded),

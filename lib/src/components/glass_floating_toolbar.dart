@@ -421,28 +421,31 @@ class _GlassHorizontalFloatingToolbarState extends State<GlassHorizontalFloating
         );
 
         final double fabCornerTarget = glassLerp(widget.fabSize.corner, PressShape.corner(fabBase), squish);
-        final Widget fabWidget = IgnorePointer(
-          ignoring: !widget.showFab,
-          child: GlassPressable(
-            onTap: widget.showFab ? widget.onFabClick : null,
-            enabled: widget.showFab && widget.onFabClick != null,
-            onPressedChanged: _fabPress.setPressed,
-            semanticLabel: 'Add',
-            excludeChildSemantics: true,
-            child: GlassElement(
-              corners: GlassCorners.all(fabCornerTarget),
-              tint: colors.fabContainerColor.withTint(widget.tintAlpha),
-              group: _group,
-              scale: math.max(0.0, 1.0 - shrink),
-              appearance: appearance,
-              child: Opacity(
-                opacity: iconAlpha,
-                child: Center(
-                  child: IconTheme(
-                    data: IconThemeData(color: colors.fabContentColor, size: widget.fabSize.iconSize),
-                    child: SizedBox.square(
-                      dimension: widget.fabSize.iconSize,
-                      child: Center(child: widget.fabIcon ?? const Icon(Icons.add)),
+        final Widget fabWidget = ExcludeSemantics(
+          excluding: !widget.showFab,
+          child: IgnorePointer(
+            ignoring: !widget.showFab,
+            child: GlassPressable(
+              onTap: widget.showFab ? widget.onFabClick : null,
+              enabled: widget.showFab && widget.onFabClick != null,
+              onPressedChanged: _fabPress.setPressed,
+              semanticLabel: 'Add',
+              excludeChildSemantics: true,
+              child: GlassElement(
+                corners: GlassCorners.all(fabCornerTarget),
+                tint: colors.fabContainerColor.withTint(widget.tintAlpha),
+                group: _group,
+                scale: math.max(0.0, 1.0 - shrink),
+                appearance: appearance,
+                child: Opacity(
+                  opacity: iconAlpha,
+                  child: Center(
+                    child: IconTheme(
+                      data: IconThemeData(color: colors.fabContentColor, size: widget.fabSize.iconSize),
+                      child: SizedBox.square(
+                        dimension: widget.fabSize.iconSize,
+                        child: Center(child: widget.fabIcon ?? const Icon(Icons.add)),
+                      ),
                     ),
                   ),
                 ),

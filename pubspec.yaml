@@ -1,6 +1,6 @@
 name: materialglass
 description: "Liquid glass components for Flutter, inspired by Material 3 Expressive. Renders real-time refraction, chromatic aberration and rim lighting with a portable GLSL shader on Android, Linux and the web."
-version: 1.0.1
+version: 1.0.2
 homepage: https://github.com/sandkshnbh/MaterialGlass
 repository: https://github.com/sandkshnbh/MaterialGlass
 issue_tracker: https://github.com/sandkshnbh/MaterialGlass/issues

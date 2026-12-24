@@ -472,6 +472,7 @@ void main() {
   });
 
   testWidgets('GlassElement stays registered in its scope across deactivate and activate', (WidgetTester tester) async {
+    final SemanticsHandle handle = tester.ensureSemantics();
     bool showFab = true;
     late StateSetter setHostState;
     await tester.pumpWidget(
@@ -498,10 +499,12 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
     final GlassScopeState scope = tester.state<GlassScopeState>(find.byType(GlassScope));
     expect(scope.elements.length, 2);
+    expect(find.semantics.byLabel('Add'), findsOne);
     setHostState(() => showFab = false);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 650));
     expect(scope.elements.length, 2);
+    expect(find.semantics.byLabel('Add'), findsNothing);
     final GlassElementState fab = scope.elements.firstWhere((GlassElementState e) => e.widget.group != null && e.renderBox?.size == const Size(56.0, 56.0));
     expect(fab.widget.scale, lessThan(0.05));
     setHostState(() => showFab = true);
@@ -510,6 +513,8 @@ void main() {
     expect(scope.elements.length, 2);
     expect(scope.elements.contains(fab), isTrue);
     expect(fab.widget.scale, greaterThan(0.99));
+    expect(find.semantics.byLabel('Add'), findsOne);
+    handle.dispose();
     await _settleScope(tester);
   });
 

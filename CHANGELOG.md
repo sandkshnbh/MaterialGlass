@@ -1,3 +1,9 @@
+## 1.0.2
+
+* Restore the original Pinboard toolbar behavior: the add FAB tucks into the
+  pill on every destination other than Home and comes back out on Home, now
+  with its glass surface and accessibility semantics intact after returning.
+
 ## 1.0.1
 
 * Fix `GlassElement` staying unregistered from its `GlassScope` after being
