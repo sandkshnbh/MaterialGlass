@@ -489,8 +489,11 @@ class GlassElementState extends State<GlassElement> {
   void deactivate() {
     // Unregister while the element is out of the tree: the scope repaints
     // before finalizeTree() disposes removed elements, and their render
-    // objects are already inactive at that point.
-    _scope?.unregisterElement(this);
+    // objects are already inactive at that point. Clear [_scope] so a
+    // following activate() re-registers even with the same scope instance.
+    final GlassScopeState? scope = _scope;
+    _scope = null;
+    scope?.unregisterElement(this);
     super.deactivate();
   }
 

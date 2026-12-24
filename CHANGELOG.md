@@ -1,3 +1,10 @@
+## 1.0.1
+
+* Fix `GlassElement` staying unregistered from its `GlassScope` after being
+  deactivated and reactivated, which made tucked FABs and other glass shapes
+  lose their glass surface when they returned.
+* Example: the Pinboard toolbar keeps its add FAB visible across destinations.
+
 ## 1.0.0
 
 * Initial Flutter/Dart port of Material Glass.
