@@ -6,9 +6,13 @@ Liquid glass components for Flutter, inspired by Material 3 Expressive. A Flutte
 [![pub.dev](https://img.shields.io/badge/pub.dev-materialglass-0175C2)](https://pub.dev/packages/materialglass)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-<a href="https://sandkshnbh.github.io/MaterialGlass/"><img src="https://raw.githubusercontent.com/sandkshnbh/MaterialGlass/main/docs/screenshots/landing.png" alt="Material Glass demo landing screen" width="720"></a>
+<a href="https://sandkshnbh.github.io/MaterialGlass/"><img src="https://raw.githubusercontent.com/sandkshnbh/MaterialGlass/main/doc/screenshots/landing.png" alt="Material Glass demo landing screen" width="720"></a>
 
 **Try it live:** [sandkshnbh.github.io/MaterialGlass](https://sandkshnbh.github.io/MaterialGlass/) — prototypes, a component lineup, and a playground per component with live tweaks for size, style, glass appearance, palette seed, palette style and dark mode.
+
+| Pinboard prototype | Split button playground |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/sandkshnbh/MaterialGlass/main/doc/screenshots/pinboard.png" alt="Pinboard prototype with glass floating toolbar" width="420"> | <img src="https://raw.githubusercontent.com/sandkshnbh/MaterialGlass/main/doc/screenshots/playground.png" alt="Split button playground with tweaks sheet" width="420"> |
 
 ## Features
 
